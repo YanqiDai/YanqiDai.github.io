@@ -225,6 +225,13 @@ h1 span {
 .primary { background: var(--solid); border-color: transparent; color: white; padding-inline: 1.42rem; }
 #bio { padding-block: 2rem; max-width: 66ch; }
 #bio p { margin-top: 1.15rem; }
+#bio a {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
 dialog {
   width: min(38rem, 92%);
   max-height: 85dvh;

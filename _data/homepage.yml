@@ -31,23 +31,23 @@ profile:
     heading: "About me"
     paragraphs:
       - >-
-        I’m a fifth-year Ph.D. candidate at Renmin University of China’s Gaoling
-        School of Artificial Intelligence, where I’m advised by Prof. Zhiwu Lu.
+        I’m a fifth-year Ph.D. candidate at the Gaoling School of Artificial
+        Intelligence, Renmin University of China, advised by Prof. Zhiwu Lu.
+        I was previously a visiting student at Nanyang Technological University,
+        supervised by Prof. Hanwang Zhang. I received my B.E. from Dalian
+        University of Technology.
       - >-
-        I study how to balance training across tasks and examples. For visual
-        instruction tuning, I measure how much training on one task helps a model
-        learn another. For mathematical reasoning, I use reinforcement learning
-        to give harder problems more weight. My first-author
-        papers have appeared at <strong>ICLR, WWW, and UAI</strong>.
+        My research focuses on large multimodal models, reinforcement learning
+        for reasoning, and multi-task learning. I aim to develop more capable
+        and versatile large multimodal models. My first-author papers have
+        appeared at ICLR, WWW, and UAI.
       - >-
-        At <strong>Zhipu AI</strong>, I collect and filter vision-language data
-        to pretrain the GLM family of foundation models. Previously, I was a core
-        contributor to ChatImg and the Awaker series of Chinese multimodal models
-        at Metabrain AGI.
-      - >-
-        I was a visiting student at Nanyang Technological University’s College of
-        Computing and Data Science under the supervision of Prof. Hanwang Zhang.
-        I earned my B.E. from the School of Software at Dalian University of Technology.
+        I’m currently an intern at Zhipu AI, where I focus on vision-language
+        model (VLM) pretraining. I’ve contributed to the training of
+        <a href="https://z.ai/blog/glm-5.3-flash" target="_blank" rel="noopener noreferrer">GLM-5.3-Flash</a>,
+        <a href="https://z.ai/blog/glm-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4</a>,
+        and subsequent models in the GLM series. Previously, I interned at
+        Amap (Alibaba Group) and Metabrain AGI.
 
   social_links:
     - label: "Email"
