@@ -40,29 +40,63 @@ document.addEventListener('keydown', event => {
 });
 matchMedia('(min-width: 52.5em)').addEventListener('change', () => setMenu(false));
 
-// A native dialog handles focus, Escape and returning to the biography link.
+// Keep the original link destinations for modified clicks and older browsers.
 if (window.HTMLDialogElement?.prototype.showModal) {
+  function bindDialog(dialog, triggers, prepare) {
+    const close = dialog.querySelector('.icon-button');
+    close.hidden = false;
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    for (const trigger of triggers) {
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        // WebKit needs explicit focus to return to a pointer-activated link.
+        trigger.focus({ preventScroll: true });
+        prepare?.(trigger);
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    }
+  }
+
   const bio = document.querySelector('#bio');
-  const more = document.querySelector('a[href="#bio"]');
   const dialog = document.createElement('dialog');
   dialog.setAttribute('aria-labelledby', 'bio-title');
   document.body.append(dialog);
   dialog.append(bio);
-  const close = bio.querySelector('button');
-  close.hidden = false;
-  more.setAttribute('aria-haspopup', 'dialog');
-  more.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    // WebKit does not always focus a link activated with a pointer.
-    more.focus({ preventScroll: true });
-    dialog.showModal();
-  });
-  close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
+  bindDialog(dialog, document.querySelectorAll('a[href="#bio"]'));
   if (location.hash === '#bio') dialog.showModal();
+
+  const viewer = document.querySelector('#figure-viewer');
+  const frame = viewer.querySelector('#figure-image');
+  const zoom = viewer.querySelector('[aria-controls="figure-image"]');
+  function setZoom(enlarged) {
+    frame.classList.toggle('zoomed', enlarged);
+    frame.tabIndex = enlarged ? 0 : -1;
+    zoom.textContent = enlarged ? 'Zoom out' : 'Zoom in';
+  }
+  zoom.addEventListener('click', () => {
+    const enlarged = !frame.classList.contains('zoomed');
+    setZoom(enlarged);
+    if (enlarged) frame.focus({ preventScroll: true });
+  });
+  bindDialog(viewer, document.querySelectorAll('a.artwork'), link => {
+    const preview = link.querySelector('img');
+    const image = new Image();
+    image.alt = '';
+    if (preview.naturalWidth) image.style.aspectRatio = preview.naturalWidth + ' / ' + preview.naturalHeight;
+    image.onerror = () => { image.onerror = null; image.src = preview.src; };
+    image.src = link.href;
+    setZoom(false);
+    frame.replaceChildren(image);
+    viewer.querySelector('#figure-title').textContent = link.dataset.title;
+    viewer.querySelector('#figure-caption').textContent = preview.alt;
+    viewer.querySelector('a').href = link.href;
+  });
 }
 
 const topic = document.querySelector('#topic');

@@ -236,6 +236,7 @@ dialog {
   box-shadow: 0 12px 56px rgb(5 16 30 / .24);
   overscroll-behavior: contain;
 }
+dialog:not([open]) { display: none; }
 dialog::backdrop { background: rgb(12 22 40 / .48); backdrop-filter: blur(6px); }
 dialog #bio { padding: clamp(1.25rem, 4vw, 2.4rem); width: auto; }
 html:has(dialog[open]) { overflow: hidden; }
@@ -258,23 +259,46 @@ html:has(dialog[open]) { overflow: hidden; }
 .paper {
   display: grid;
   align-items: center;
-  grid-template-columns: minmax(0, 22%) minmax(0, 1fr);
+  grid-template-columns: 26% minmax(0, 1fr);
   gap: clamp(1.5rem, 2.7vw, 2.5rem);
   padding-block: 2rem;
 }
 .paper:not([hidden]) ~ .paper { border-top: 1px solid var(--line); }
 .artwork {
-  position: relative;
-  border-radius: 1rem;
-  aspect-ratio: 1.5;
-  overflow: hidden;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 3;
+  border-radius: .8rem;
   background: var(--tint);
   color: var(--ink);
-  isolation: isolate;
+  font-weight: 650;
 }
-.artwork img { position: absolute; z-index: -1; width: 100%; height: 100%; inset: 0; object-fit: cover; }
-.artwork:has(img) { color: #182f55; }
-.artwork span { display: block; margin: 6.6% 7.4%; font-size: clamp(.875rem, 1.2vw, 1.125rem); font-weight: 700; line-height: 1.2; letter-spacing: -.04em; }
+a.artwork {
+  display: block;
+  padding: clamp(.5rem, 1vw, .8rem);
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: zoom-in;
+}
+.artwork img { display: block; width: 100%; height: 100%; object-fit: contain; }
+a.artwork:is(:hover, :focus-visible) { border-color: var(--accent); }
+#figure-viewer { width: min(68rem, 94%); max-width: 94%; max-height: 94dvh; border-radius: 1rem; }
+.figure-panel { padding: .5rem clamp(12px, 2vw, 1.5rem) .75rem; }
+.figure-panel .section-header { flex-wrap: nowrap; gap: .5rem; line-height: 1.3; }
+.figure-panel .icon-button { min-width: 44px; min-height: 44px; }
+#figure-image {
+  overflow: auto;
+  max-height: 60dvh;
+  margin-block: .5rem;
+  padding: .5rem;
+  background: white;
+  border-radius: .5rem;
+}
+#figure-image img { display: block; width: 100%; max-height: calc(60dvh - 1rem); object-fit: contain; }
+#figure-image.zoomed img { width: clamp(160%, 56rem, 300%); max-height: none; }
+.figure-info { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.figure-info p { flex: 1 1 24rem; }
+.figure-info .text-link { min-height: 2.75rem; }
 .metadata { gap: .5rem .9rem; flex-wrap: wrap; font-size: .82rem; }
 .venue { color: var(--accent); font-weight: 665; background: var(--tint); padding: .18rem .64rem; border-radius: .42rem; }
 .highlight { gap: .38rem; font-weight: 510; color: var(--gold); }
@@ -375,7 +399,7 @@ footer .split p { margin: 0; color: var(--text); max-width: 65ch; }
   .summary { grid-column: 1 / -1; }
   .interests { max-width: 57ch; }
   .landscape { object-position: 72% bottom; opacity: .57; }
-  .paper { align-items: start; gap: 1.25rem; grid-template-columns: 27% minmax(0, 1fr); }
+  .paper { align-items: start; gap: 1.25rem; grid-template-columns: 31% minmax(0, 1fr); }
   .artwork { border-radius: .75rem; }
   .split { grid-template-columns: 1fr; gap: 1.75rem; }
   .when { max-width: 35%; }
@@ -401,11 +425,10 @@ footer .split p { margin: 0; color: var(--text); max-width: 65ch; }
   .filter { font-size: .835rem; gap: .4rem; padding-inline: .7rem; }
   #publications { margin-top: 0; }
   .paper { display: block; padding-block: 1.65rem; }
-  .artwork { float: left; width: min(7.5rem, 34%); margin: 0 1rem 1rem 0; }
-  .artwork span { font-size: clamp(.68rem, 2.8vw, .79rem); }
-  .metadata { font-size: .775rem; align-content: center; min-height: clamp(4rem, 20vw, 5rem); }
+  .artwork { width: 100%; max-height: 14rem; margin-bottom: 1rem; }
+  .metadata { font-size: .8rem; }
   .highlight { line-height: 1.3; }
-  .paper h3 { clear: both; font-size: 1.14rem; line-height: 1.4; }
+  .paper h3 { font-size: 1.14rem; line-height: 1.4; }
   .authors { font-size: .94rem; }
   .resources { gap: 0 1.1rem; }
   .resources a { font-size: .87rem; gap: .26rem; }
@@ -440,9 +463,6 @@ footer .split p { margin: 0; color: var(--text); max-width: 65ch; }
   .brand span { display: none; }
   .brand img { display: block; width: min(2.25rem, 18vw); }
   .icon-button { min-width: max(44px, 17vw); min-height: max(44px, 17vw); }
-  .artwork { width: 100%; float: none; }
-  .artwork span { font-size: .85rem; }
-  .metadata { min-height: 0; margin-block-end: 1rem; }
   .resources { grid-template-columns: 1fr; }
   .filter select { max-width: 100%; }
 }

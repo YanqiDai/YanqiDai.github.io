@@ -29,8 +29,8 @@ layout: null
   {% include theme.html %}
   <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/home.css">
-  <script src="assets/home.js" defer></script>
+  <link rel="stylesheet" href="assets/home.css?v={{ site.github.build_revision | default: 'figures' }}">
+  <script src="assets/home.js?v={{ site.github.build_revision | default: 'figures' }}" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#papers">Skip to publications</a>
@@ -108,13 +108,18 @@ layout: null
         {% for paper in papers.items %}
         {% assign primary = paper.links | where: "label", "Paper" | first %}
         <article class="paper" data-topic="{{ paper.topic | escape }}">
-          <div class="artwork">
-            {% if paper.artwork %}<img loading="lazy" src="{{ paper.artwork | escape }}" width="600" height="400" alt="">{% endif %}
-            <span>{{ paper.short_name | escape }}</span>
-          </div>
+          {% if paper.artwork %}
+          {% capture figure_title %}{{ paper.short_name | escape }} · {{ paper.figure | default: "Figure" | escape }}{% endcapture %}
+          <a class="artwork" href="{{ paper.artwork | escape }}" data-title="{{ figure_title }}" aria-label="Enlarge {{ figure_title }}">
+            <img loading="lazy" src="{{ paper.thumbnail | default: paper.artwork | escape }}" alt="{{ paper.artwork_alt | escape }}">
+          </a>
+          {% else %}
+          <div class="artwork">{{ paper.short_name | escape }}</div>
+          {% endif %}
           <div>
             <div class="metadata">
               <span class="venue">{{ paper.venue | escape }}</span>
+              {% if paper.artwork %}<strong>{{ paper.short_name | escape }}</strong>{% endif %}
               {% if paper.highlight %}<span class="highlight">{% include icon.html name="trophy" %}{{ paper.highlight | escape }}</span>{% endif %}
             </div>
             <h3>{% if primary %}<a href="{{ primary.url | escape }}" target="_blank" rel="noopener noreferrer">{% endif %}{{ paper.title | escape }}{% if primary %}</a>{% endif %}</h3>
@@ -200,5 +205,19 @@ layout: null
       </div>
     </div>
   </footer>
+  <dialog id="figure-viewer" aria-labelledby="figure-title" aria-describedby="figure-caption">
+    <div class="figure-panel">
+      <div class="section-header">
+        <strong id="figure-title"></strong>
+        <button class="icon-button" type="button" aria-label="Close figure">{% include icon.html name="close" %}</button>
+      </div>
+      <div id="figure-image" role="region" aria-labelledby="figure-title"></div>
+      <div class="figure-info">
+        <p id="figure-caption"></p>
+        <button class="text-link" type="button" aria-controls="figure-image">Zoom in</button>
+        <a class="text-link" target="_blank" rel="noopener noreferrer">Full size {% include icon.html name="external" %}</a>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
