@@ -10,41 +10,44 @@ profile:
   name_zh: "代彦琪"
   initials: "YD"
   email: "yanqidai@ruc.edu.cn"
-  description: "Yanqi Dai (代彦琪), Ph.D. candidate at Renmin University of China. Research on multimodal models, reinforcement learning for reasoning, and multi-task learning."
+  description: "Yanqi Dai (代彦琪), AI Ph.D. candidate at Renmin University of China. I study large multimodal models, reinforcement learning for reasoning, and multi-task learning."
   image: "images/yanqidai.jpg"
   background_image: "images/alpine.webp"
   footer_year: "2026"
 
-  role: "Ph.D. Candidate in AI"
+  role: "AI Ph.D. Candidate"
   institution: "Renmin University of China"
   hero_intro: >-
     My research focuses on large multimodal models, reinforcement learning
     for reasoning, and multi-task learning.
   availability: >-
-    I expect to graduate in <strong>June 2027</strong> and am seeking industry roles in foundation models.
+    I expect to graduate in <strong>June 2027</strong> and am looking for roles
+    in foundation models, especially vision-language models (VLMs).
   contact_intro: >-
-    I’m looking for industry roles working on LLMs, VLMs, and unified multimodal
-    models. If you know of an opportunity or would like to discuss research, please get in touch.
+    I’m looking for opportunities to work on foundation models, especially VLMs.
+    If your team is hiring or you’d like to discuss research, I’d love to hear from you.
 
   about:
     heading: "About me"
     paragraphs:
       - >-
-        I’m a fourth-year Ph.D. candidate at the Gaoling School of Artificial
-        Intelligence, Renmin University of China, advised by Prof. Zhiwu Lu.
-        I was a visiting student at the College of Computing and Data Science,
-        Nanyang Technological University, advised by Prof. Hanwang Zhang.
-        I received my B.E. from the School of Software at Dalian University of Technology.
+        I’m a fifth-year Ph.D. candidate at Renmin University of China’s Gaoling
+        School of Artificial Intelligence, where I’m advised by Prof. Zhiwu Lu.
       - >-
-        I study how to train multimodal models to handle a wider range of tasks.
-        My work spans data collection and filtering, algorithm design, model
-        training, and evaluation. I’ve published first-author papers at
-        <strong>ICLR, WWW, and UAI</strong>.
+        I study how to balance training across tasks and examples. For visual
+        instruction tuning, I measure how much training on one task helps a model
+        learn another. For mathematical reasoning, I use reinforcement learning
+        to give harder problems more weight. My first-author
+        papers have appeared at <strong>ICLR, WWW, and UAI</strong>.
       - >-
-        At <strong>Zhipu AI</strong>, I build and filter vision-language pretraining
-        data for the GLM foundation models. Previously, as a core technical
-        contributor at Metabrain AGI, I helped develop ChatImg and the Awaker
-        series of Chinese large multimodal models.
+        At <strong>Zhipu AI</strong>, I collect and filter vision-language data
+        to pretrain the GLM family of foundation models. Previously, I was a core
+        contributor to ChatImg and the Awaker series of Chinese multimodal models
+        at Metabrain AGI.
+      - >-
+        I was a visiting student at Nanyang Technological University’s College of
+        Computing and Data Science under the supervision of Prof. Hanwang Zhang.
+        I earned my B.E. from the School of Software at Dalian University of Technology.
 
   social_links:
     - label: "Email"
@@ -72,10 +75,12 @@ papers:
   items:
     - venue: "ICLR 2026"
       short_name: "MathForge"
-      topic: "RL for reasoning"
-      artwork: "images/papers/mathforge-fig2b.webp"
-      figure: "Figure 2(b)"
-      artwork_alt: "The model trained on MQR-augmented questions finishes with higher MATH500 accuracy than the model trained on the original questions."
+      topic: "RL for Reasoning"
+      artwork: "images/papers/mathforge-method.webp"
+      thumbnail: "images/papers/mathforge-method-sm.webp"
+      artwork_ratio: "4 / 3"
+      figure: "Methodology"
+      artwork_alt: "DGPO equations (3)–(6) show how harder questions receive more weight. The MQR instructions below add context, abstract terms or subproblems while preserving the answer."
       title: "Harder Is Better: Boosting Mathematical Reasoning via Difficulty-Aware GRPO and Multi-Aspect Question Reformulation"
       authors: "Yanqi Dai, Yuxiang Ji, Xiao Zhang, Yong Wang*, Xiangxiang Chu, Zhiwu Lu*"
       highlight: "#2 on Hugging Face Daily Papers"
@@ -91,7 +96,7 @@ papers:
 
     - venue: "WWW 2026 · Oral"
       short_name: "VisATB"
-      topic: "Visual instruction tuning"
+      topic: "Large Multimodal Models"
       artwork: "images/papers/visatb-fig2.webp"
       thumbnail: "images/papers/visatb-fig2-sm.webp"
       figure: "Figure 2"
@@ -108,7 +113,7 @@ papers:
 
     - venue: "ICLR 2025"
       short_name: "MMRole"
-      topic: "Multimodal agents"
+      topic: "Large Multimodal Models"
       artwork: "images/papers/mmrole-fig1.webp"
       thumbnail: "images/papers/mmrole-fig1-sm.webp"
       figure: "Figure 1"
@@ -127,7 +132,7 @@ papers:
 
     - venue: "Technical Report"
       short_name: "Awaker2.5-VL"
-      topic: "Multimodal models"
+      topic: "Large Multimodal Models"
       artwork: "images/papers/awaker2.5-vl-fig1.webp"
       thumbnail: "images/papers/awaker2.5-vl-fig1-sm.webp"
       figure: "Figure 1"
@@ -144,11 +149,11 @@ papers:
 
     - venue: "UAI 2023"
       short_name: "IGB"
-      topic: "Multi-task learning"
-      artwork: "images/papers/igb-fig1.webp"
-      thumbnail: "images/papers/igb-fig1-sm.webp"
-      figure: "Figure 1"
-      artwork_alt: "Three tasks have different gaps between their current and target losses at the same training step."
+      topic: "Multi-Task Learning"
+      artwork: "images/papers/igb-fig2.webp"
+      thumbnail: "images/papers/igb-fig2-sm.webp"
+      figure: "Figure 2"
+      artwork_alt: "IGBv2 uses a Soft Actor-Critic model to assign weights to individual task losses in a multi-task network with a shared encoder."
       title: "Improvable Gap Balancing for Multi-Task Learning"
       authors: "Yanqi Dai, Nanyi Fei, Zhiwu Lu*"
       links:
@@ -199,13 +204,3 @@ awards:
       year: "2020 / 2019"
     - title: "First Prize National Mathematics Competition for College Students"
       year: "2019"
-
-blogs:
-  heading: "Blog & notes"
-  items:
-    - title: "LeetCode 热题 100：刷题前算法知识详解（Python 版）"
-      date: "2026-08-16"
-      description: "A structured Chinese study guide covering the algorithms, data structures, solution patterns, and Python templates behind all 100 problems."
-      url: "blogs/leetcode-hot100/index.html"
-      lang: "zh-CN"
-      cta: "Read article"

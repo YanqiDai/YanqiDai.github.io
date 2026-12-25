@@ -48,7 +48,6 @@ layout: null
         <a href="#papers">Publications</a>
         <a href="#experience">Experience</a>
         <a href="#awards">Awards</a>
-        <a href="#blogs">Blog</a>
         <a href="#contact">Contact</a>
       </div>
       <button hidden class="icon-button" type="button" id="theme" aria-label="Toggle color theme">
@@ -65,7 +64,7 @@ layout: null
         <h1 id="name">{{ author }} <span lang="zh-CN">{{ profile.name_zh | escape }}</span></h1>
         <img class="portrait" src="{{ profile.image | escape }}" width="800" height="800" alt="Portrait of {{ author }}" fetchpriority="high">
         <div class="summary">
-          <p class="role">{{ profile.role | escape }}<span> at</span> <strong>{{ profile.institution | escape }}</strong></p>
+          <p class="role">{{ profile.role | escape }} <span>at <strong>{{ profile.institution | escape }}</strong></span></p>
           <p class="interests">{{ profile.hero_intro }} <a class="text-link" href="#bio">More about me {% include icon.html name="arrow" %}</a></p>
           {% if profile.availability %}<p class="availability">{{ profile.availability }}</p>{% endif %}
           <div class="actions">
@@ -110,7 +109,7 @@ layout: null
         <article class="paper" data-topic="{{ paper.topic | escape }}">
           {% if paper.artwork %}
           {% capture figure_title %}{{ paper.short_name | escape }} · {{ paper.figure | default: "Figure" | escape }}{% endcapture %}
-          <a class="artwork" href="{{ paper.artwork | escape }}" data-title="{{ figure_title }}" aria-label="Enlarge {{ figure_title }}">
+          <a class="artwork" href="{{ paper.artwork | escape }}" data-title="{{ figure_title }}" aria-label="Enlarge {{ figure_title }}"{% if paper.artwork_ratio %} style="aspect-ratio: {{ paper.artwork_ratio | escape }}"{% endif %}>
             <img loading="lazy" src="{{ paper.thumbnail | default: paper.artwork | escape }}" alt="{{ paper.artwork_alt | escape }}">
           </a>
           {% else %}
@@ -164,20 +163,6 @@ layout: null
         </li>
         {% endfor %}
       </ul>
-    </section>
-
-    <section class="container block split" id="blogs" aria-labelledby="blogs-title">
-      <h2 id="blogs-title">{{ home.blogs.heading | escape }}</h2>
-      <div>
-        {% for post in home.blogs.items %}
-        <a class="post" href="{{ post.url | escape }}">
-          {% if post.date %}<time datetime="{{ post.date | escape }}">{{ post.date | date: "%B %-d, %Y" }}</time>{% endif %}
-          <h3{% if post.lang %} lang="{{ post.lang | escape }}"{% endif %}>{{ post.title | escape }}</h3>
-          <p>{{ post.description | escape }}</p>
-          <span class="text-link">{{ post.cta | escape }} {% include icon.html name="arrow" %}</span>
-        </a>
-        {% endfor %}
-      </div>
     </section>
   </main>
 
