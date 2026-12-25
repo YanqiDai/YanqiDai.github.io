@@ -10,65 +10,55 @@ profile:
   name_zh: "代彦琪"
   initials: "YD"
   email: "yanqidai@ruc.edu.cn"
-  description: "AI Ph.D. Candidate working on LMMs, RL for reasoning, and MTL."
+  description: "Yanqi Dai (代彦琪), Ph.D. candidate at Renmin University of China. Research on multimodal models, reinforcement learning for reasoning, and multi-task learning."
   image: "images/yanqidai.jpg"
-  background_image: "images/mountain-background.jpg"
-  background_image_mobile: "images/mountain-background-mobile.jpg"
+  background_image: "images/alpine.webp"
   footer_year: "2026"
 
-  hero_intro: >-
-    Expected to graduate in <strong>June 2027</strong>, I am seeking industry
-    positions focused on foundation models, including LLMs, VLMs, and UMMs.
-    Feel free to reach out if you have relevant opportunities or insights to share.
   role: "Ph.D. Candidate in AI"
-  affiliation:
-    - "Gaoling School of Artificial Intelligence"
-    - "Renmin University of China"
-  research_chips:
-    - "Large Multimodal Models"
-    - "RL for Reasoning"
-    - "Multi-Task Learning"
+  institution: "Renmin University of China"
+  hero_intro: >-
+    My research focuses on large multimodal models, reinforcement learning
+    for reasoning, and multi-task learning.
+  availability: >-
+    I expect to graduate in <strong>June 2027</strong> and am seeking industry roles in foundation models.
+  contact_intro: >-
+    I’m looking for industry roles working on LLMs, VLMs, and unified multimodal
+    models. If you know of an opportunity or would like to discuss research, please get in touch.
 
   about:
-    kicker: "About me"
-    heading: "Capable and versatile multimodal intelligence."
+    heading: "About me"
     paragraphs:
       - >-
-        I am a fourth-year Ph.D. candidate in the Gaoling School of Artificial
-        Intelligence at Renmin University of China, advised by Prof. Zhiwu Lu.
-        I was a visiting student in the College of Computing and Data Science at
-        Nanyang Technological University, advised by Prof. Hanwang Zhang. Before
-        my doctoral studies, I received my B.E. from the School of Software at
-        Dalian University of Technology.
+        I’m a fourth-year Ph.D. candidate at the Gaoling School of Artificial
+        Intelligence, Renmin University of China, advised by Prof. Zhiwu Lu.
+        I was a visiting student at the College of Computing and Data Science,
+        Nanyang Technological University, advised by Prof. Hanwang Zhang.
+        I received my B.E. from the School of Software at Dalian University of Technology.
       - >-
-        My research and industry experience spans <strong>large multimodal
-        models</strong>, <strong>reinforcement learning for reasoning</strong>,
-        and <strong>multi-task optimization</strong>, covering the full R&D
-        pipeline from data construction and filtering to algorithm design,
-        model training, and evaluation. I have published multiple first-author
-        papers at <strong>ICLR, WWW, and UAI</strong>, with the broader goal of
-        building more capable and versatile multimodal models. In industry, I
-        work extensively on data construction and filtering for vision-language
-        pretraining of <strong>Zhipu AI's GLM foundation models</strong>.
-        Previously, as a core technical contributor on the startup team at
-        Metabrain AGI, I helped develop ChatImg and the
-        Awaker series of Chinese large multimodal models.
-    map_core: "Large<br>Multimodal<br>Models"
-    map_nodes:
-      - "Data & Task Balancing"
-      - "RL for Reasoning"
-      - "Multimodal Role-Playing Agents"
-      - "Visual Instruction Tuning"
+        I study how to train multimodal models to handle a wider range of tasks.
+        My work spans data collection and filtering, algorithm design, model
+        training, and evaluation. I’ve published first-author papers at
+        <strong>ICLR, WWW, and UAI</strong>.
+      - >-
+        At <strong>Zhipu AI</strong>, I build and filter vision-language pretraining
+        data for the GLM foundation models. Previously, as a core technical
+        contributor at Metabrain AGI, I helped develop ChatImg and the Awaker
+        series of Chinese large multimodal models.
 
   social_links:
-    - label: "Google Scholar"
-      url: "https://scholar.google.com/citations?user=bvuNVL8AAAAJ"
-      hero: true
     - label: "Email"
       email: true
+      icon: "mail"
+      hero: true
+    - label: "Google Scholar"
+      url: "https://scholar.google.com/citations?user=bvuNVL8AAAAJ"
+      icon: "scholar"
       hero: true
     - label: "GitHub"
       url: "https://github.com/YanqiDai"
+      icon: "github"
+      hero: true
     - label: "Hugging Face"
       url: "https://huggingface.co/YanqiDai"
     - label: "LinkedIn"
@@ -77,15 +67,16 @@ profile:
       url: "https://www.xiaohongshu.com/user/profile/5ba9eeb265f0230001b86ede"
 
 papers:
-  kicker: "Selected papers"
-  heading: "Research highlights."
+  heading: "Selected publications"
   note: "† Equal contribution. * Corresponding author."
   items:
     - venue: "ICLR 2026"
       short_name: "MathForge"
+      topic: "RL for reasoning"
+      artwork: "images/papers/mathforge.webp"
       title: "Harder Is Better: Boosting Mathematical Reasoning via Difficulty-Aware GRPO and Multi-Aspect Question Reformulation"
       authors: "Yanqi Dai, Yuxiang Ji, Xiao Zhang, Yong Wang*, Xiangxiang Chu, Zhiwu Lu*"
-      highlight: "Hugging Face Daily Papers #2 of the day."
+      highlight: "#2 on Hugging Face Daily Papers"
       links:
         - label: "Paper"
           url: "https://openreview.net/pdf?id=nfURupkdRJ"
@@ -98,6 +89,8 @@ papers:
 
     - venue: "WWW 2026 · Oral"
       short_name: "VisATB"
+      topic: "Visual instruction tuning"
+      artwork: "images/papers/visatb.webp"
       title: "Adaptive Task Balancing for Visual Instruction Tuning via Inter-Task Contribution and Intra-Task Difficulty"
       authors: "Yanqi Dai, Yong Wang, Zebin You, Dong Jing, Xiangxiang Chu, Zhiwu Lu*"
       links:
@@ -110,6 +103,8 @@ papers:
 
     - venue: "ICLR 2025"
       short_name: "MMRole"
+      topic: "Multimodal agents"
+      artwork: "images/papers/mmrole.webp"
       title: "MMRole: A Comprehensive Framework for Developing and Evaluating Multimodal Role-Playing Agents"
       authors: "Yanqi Dai, Huanran Hu, Lei Wang, Shengjie Jin, Xu Chen*, Zhiwu Lu*"
       links:
@@ -124,6 +119,8 @@ papers:
 
     - venue: "Technical Report"
       short_name: "Awaker2.5-VL"
+      topic: "Multimodal models"
+      artwork: "images/papers/awaker2.5-vl.webp"
       title: "Awaker2.5-VL: Stably Scaling MLLMs with Parameter-Efficient Mixture of Experts"
       authors: "Jinqiang Long†, Yanqi Dai†, Guoxing Yang, Hongpeng Lin, Nanyi Fei, Yizhao Gao, Zhiwu Lu"
       links:
@@ -136,6 +133,8 @@ papers:
 
     - venue: "UAI 2023"
       short_name: "IGB"
+      topic: "Multi-task learning"
+      artwork: "images/papers/igb.webp"
       title: "Improvable Gap Balancing for Multi-Task Learning"
       authors: "Yanqi Dai, Nanyi Fei, Zhiwu Lu*"
       links:
@@ -145,8 +144,7 @@ papers:
           url: "https://github.com/YanqiDai/IGB4MTL"
 
 experience:
-  kicker: "Experience"
-  heading: "From research labs to foundation-model teams."
+  heading: "Experience"
   items:
     - period: "May 2026 — Present"
       location: "Beijing"
@@ -165,8 +163,7 @@ experience:
       organization: "Metabrain AGI"
 
 awards:
-  kicker: "Selected honors & awards"
-  heading: "Recognition."
+  heading: "Honors & awards"
   items:
     - title: "Excellent Scholarship for Postgraduate Study"
       organization: "Renmin University of China"
@@ -190,12 +187,11 @@ awards:
       year: "2019"
 
 blogs:
-  kicker: "Blogs & notes"
-  heading: "Learning, distilled."
+  heading: "Blog & notes"
   items:
     - title: "LeetCode 热题 100：刷题前算法知识详解（Python 版）"
       date: "2026-08-16"
       description: "A structured Chinese study guide covering the algorithms, data structures, solution patterns, and Python templates behind all 100 problems."
       url: "blogs/leetcode-hot100/index.html"
-      cta: "Read the blog"
-
+      lang: "zh-CN"
+      cta: "Read article"

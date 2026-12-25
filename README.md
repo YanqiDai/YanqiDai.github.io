@@ -1,67 +1,24 @@
-# Yanqi Dai's Homepage
+# Yanqi Dai’s Homepage
 
-这是一个由 GitHub Pages / Jekyll 渲染的个人主页。
+[yanqidai.github.io](https://yanqidai.github.io/) 由 GitHub Pages 和 Jekyll 构建。更新个人信息、论文、实习、奖项、博客入口时，编辑 [`_data/homepage.yml`](_data/homepage.yml) 即可。页面按各列表在文件中的顺序显示。
 
-- **唯一的内容数据文件：** `_data/homepage.yml`
-- **页面模板：** `index.html`
-- **发布方式：** 推送到 GitHub 后，由 GitHub Pages 自动读取 YAML 并生成网页
-- **不再需要：** 手动运行主页生成脚本，也不需要同时维护两份 About Me
+## 个人信息
 
-## 修改主页内容
+在 `profile` 下维护以下字段。
 
-日常更新只需编辑 `_data/homepage.yml`。姓名、邮箱、简介、论文、经历、奖项、博客入口和图片路径等信息都集中在这里：
+| 字段 | 用途 |
+| --- | --- |
+| `name`、`name_zh`、`initials` | 英文名、中文名、标志替代文本 |
+| `role`、`institution` | 身份与学校 |
+| `hero_intro`、`availability` | 研究简介与求职信息。删除 `availability` 可隐藏整行 |
+| `about.heading`、`about.paragraphs` | 点击 More about me 后显示的详细简介 |
+| `email`、`contact_intro`、`social_links` | 邮件、联系说明和社交账号。设置 `hero: true` 的链接也会显示在首屏 |
+| `image`、`background_image` | 头像和全景背景的站内相对路径 |
+| `site_url`、`description`、`footer_year` | 不带末尾斜杠的站点地址、搜索和分享简介、页脚年份 |
 
-```yaml
-profile:
-  name: "Yanqi Dai"
-  email: "yanqidai@ruc.edu.cn"
+简介字段可使用简单的 HTML 标签，例如 `<strong>June 2027</strong>`。邮件入口设置 `email: true`，自动复用 `profile.email`。其他入口填写 `url`。首屏图标由 `icon` 指定，可选 `mail`、`scholar`、`github`。
 
-papers:
-  items:
-    # ...
-
-experience:
-  items:
-    # ...
-
-awards:
-  items:
-    # ...
-
-blogs:
-  items:
-    # ...
-```
-
-`index.html` 中只保留页面结构、样式、JavaScript 和 Liquid 渲染逻辑。通常无需为了修改内容而编辑它。
-
-### 个人信息
-
-在 `profile` 分区中修改：
-
-- `site_url`：主页网址，不要在结尾添加 `/`
-- `name`、`name_zh`：英文名和中文名
-- `initials`：导航栏中的姓名缩写
-- `email`：联系邮箱
-- `description`：搜索引擎和分享卡片使用的简介
-- `image`：头像路径
-- `background_image`：桌面端背景图片路径
-- `background_image_mobile`：移动端背景图片路径
-- `footer_year`：页脚年份
-- `hero_intro`：首页顶部简介
-- `role`、`affiliation`：当前身份和单位
-- `research_chips`：头像周围展示的研究方向
-- `about`：About Me 文案和研究方向图
-- `social_links`：Google Scholar、GitHub 等外部链接
-
-`research_chips`、`about.map_nodes`、论文、经历、奖项、博客和社交链接都支持增删条目，不需要同步修改 HTML。
-
-`hero_intro` 和 `about.paragraphs` 中可以使用简单 HTML，例如：
-
-```yaml
-hero_intro: >-
-  I am interested in <strong>large multimodal models</strong>.
-```
+## 主页栏目
 
 ### 论文
 
@@ -70,6 +27,8 @@ hero_intro: >-
 ```yaml
 - venue: "ICLR 2026"
   short_name: "Paper Name"
+  topic: "RL for reasoning"
+  artwork: "images/papers/example.webp"
   title: "Full Paper Title"
   authors: "Author A, Author B, Author C*"
   highlight: "Optional highlight text"
@@ -80,7 +39,7 @@ hero_intro: >-
       url: "https://github.com/example/repository"
 ```
 
-`highlight` 和不需要的链接可以直接省略。
+`topic` 会自动加入筛选器，相同主题共用一个选项。标题自动链接到 `Paper`，作者列表中与 `profile.name` 匹配的姓名会加粗。`highlight`、`artwork` 和不需要的链接均可省略。没有封面时显示项目简称。
 
 ### 实习或工作经历
 
@@ -150,20 +109,19 @@ sidebar_subtitle: "Optional subtitle"
   date: "2026-08-17"
   description: "A short introduction."
   url: "blogs/new-blog/index.html"
-  cta: "Read the blog"
+  lang: "zh-CN"
+  cta: "Read article"
 ```
 
 5. 提交并推送。
 
-## 更换图片
+## 站点结构与资源
 
-当前头像和背景图分别位于：
-
-- `images/yanqidai.jpg`
-- `images/mountain-background.jpg`
-- `images/mountain-background-mobile.jpg`
-
-可以覆盖现有文件，也可以添加新文件后修改 `_data/homepage.yml` 中相应路径。桌面端和移动端建议分别使用横向、竖向且经过压缩的 JPEG 图片。
+- `index.html` 定义页面结构和 Liquid 模板。`assets/home.css` 管理布局和主题。`assets/home.js` 提供论文筛选、简介弹窗、导航及邮箱复制功能。
+- `_includes/theme.html` 供主页和博客共用。首次访问跟随系统，手动切换后保存在本地。`_includes/icon.html` 保存 SVG 图标，站点标志为 `assets/mark.svg`。
+- `images/yanqidai.jpg` 是正方形头像。`images/alpine.webp` 基于原有雪山照片制作，左右边缘会按窗口裁切。`images/papers/` 中的 3∶2 示意封面为装饰图，左上角需留出简称位置。
+- 本地字体 [Inter](https://github.com/rsms/inter) 和 [Source Serif 4](https://github.com/adobe-fonts/source-serif) 采用 SIL Open Font License 1.1，授权文件见 [assets/fonts](assets/fonts/)。
+- [Apple Layout](https://developer.apple.com/design/human-interface-guidelines/layout) 与 [Material 3 Canonical layout examples](https://m3.material.io/foundations/layout/canonical-examples/overview) 是布局参考。宽屏并排显示简介和照片。窗口缩窄或字号放大后，辅助信息移到主内容下方，导航收进菜单。
 
 ## 本地预览
 
@@ -183,10 +141,10 @@ http://127.0.0.1:4000
 
 ## 发布到 GitHub Pages
 
-修改完成后提交并推送：
+本地预览无误后，将改动提交并推送到 `master` 分支即可发布。
 
 ```bash
-git add _data/homepage.yml _layouts/ index.html README.md images/ blogs/
+git add _data/homepage.yml _includes/ _layouts/ assets/ index.html README.md images/ blogs/
 git commit -m "Update site content"
 git push
 ```

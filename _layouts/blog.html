@@ -10,16 +10,7 @@
   <meta name="theme-color" content="#03070b" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <title>{{ page.title | default: "Blog" | escape }}</title>
-  <script>
-    (() => {
-      try {
-        const saved = localStorage.getItem("theme");
-        document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
-      } catch {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
-    })();
-  </script>
+  {% include theme.html %}
   <style>
     :root {
       color-scheme: dark;
