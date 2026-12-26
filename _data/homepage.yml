@@ -42,7 +42,7 @@ profile:
         and versatile large multimodal models. My first-author papers have
         appeared at ICLR, WWW, and UAI.
       - >-
-        I’m currently an intern at Zhipu AI, where I focus on vision-language
+        I’m currently an intern at Z.AI, where I focus on vision-language
         model (VLM) pretraining. I’ve contributed to the training of
         <a href="https://z.ai/blog/glm-5.3-flash" target="_blank" rel="noopener noreferrer">GLM-5.3-Flash</a>,
         <a href="https://z.ai/blog/glm-5.4" target="_blank" rel="noopener noreferrer">GLM-5.4</a>,
@@ -169,7 +169,7 @@ experience:
       location: "Beijing"
       role: "Algorithm Intern"
       team: "VLM Pretraining Team in Base Group"
-      organization: "Zhipu AI"
+      organization: "Z.AI"
     - period: "Mar 2025 — Sep 2025"
       location: "Beijing"
       role: "Research Intern"
